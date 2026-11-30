@@ -16,7 +16,6 @@ function makeGame(overrides: Partial<Game> = {}): Game {
     rules_url: null,
     image_url: null,
     play_count: 5,
-    status: 'collection',
     tags: [],
     ...overrides,
   }

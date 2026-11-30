@@ -162,7 +162,7 @@ onActivated(() => {
     </template>
 
     <!-- Add Game Modal -->
-    <AddGameModal v-if="showAddModal" @close="showAddModal = false" @added="onGameAdded" @wishlisted="showAddModal = false" />
+    <AddGameModal v-if="showAddModal" @close="showAddModal = false" @added="onGameAdded" />
 
     <!-- Quick Log Play FAB -->
     <button

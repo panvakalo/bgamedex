@@ -97,23 +97,18 @@ router.get('/bgg-thumbnail/:bggId', async (req: Request, res: Response) => {
 })
 
 router.post('/', async (req: Request, res: Response) => {
-  const { bggId, status = 'collection' } = req.body as { bggId: number; status?: 'collection' | 'wishlist' }
+  const { bggId } = req.body as { bggId: number }
   if (!bggId || typeof bggId !== 'number') {
     res.status(400).json({ error: 'bggId is required and must be a number' })
-    return
-  }
-  if (status !== 'collection' && status !== 'wishlist') {
-    res.status(400).json({ error: 'status must be "collection" or "wishlist"' })
     return
   }
 
   const db = getDb()
 
   const userId = req.user!.sub
-  const existing = db.prepare('SELECT id, status FROM games WHERE bgg_id = ? AND user_id = ?').get(bggId, userId) as { id: number; status: string } | undefined
+  const existing = db.prepare('SELECT id FROM games WHERE bgg_id = ? AND user_id = ?').get(bggId, userId)
   if (existing) {
-    const location = existing.status === 'collection' ? 'collection' : 'wishlist'
-    res.status(409).json({ error: `Game already exists in your ${location}` })
+    res.status(409).json({ error: 'Game already exists in your collection' })
     return
   }
 
@@ -127,7 +122,7 @@ router.post('/', async (req: Request, res: Response) => {
 
     const result = db.prepare(`
       INSERT INTO games (title, min_players, max_players, min_duration, max_duration, is_card_game, is_cooperative, plays_in_teams, supports_campaign, description, image_url, bgg_id, rules_url, rules_files, user_id, status)
-      VALUES (@title, @minPlayers, @maxPlayers, @minDuration, @maxDuration, @isCardGame, @isCooperative, @playsInTeams, @supportsCampaign, @description, @imageUrl, @bggId, @rulesUrl, @rulesFiles, @userId, @status)
+      VALUES (@title, @minPlayers, @maxPlayers, @minDuration, @maxDuration, @isCardGame, @isCooperative, @playsInTeams, @supportsCampaign, @description, @imageUrl, @bggId, @rulesUrl, @rulesFiles, @userId, 'collection')
     `).run({
       title: bggData.name ?? `Game ${bggId}`,
       minPlayers: bggData.minPlayers,
@@ -144,7 +139,6 @@ router.post('/', async (req: Request, res: Response) => {
       rulesUrl,
       rulesFiles: rulesFiles.length > 0 ? JSON.stringify(rulesFiles) : null,
       userId,
-      status,
     })
 
     const gameId = result.lastInsertRowid
@@ -164,41 +158,6 @@ router.post('/', async (req: Request, res: Response) => {
   } catch {
     res.status(500).json({ error: 'Failed to fetch game data from BGG' })
   }
-})
-
-router.get('/wishlist', (req: Request, res: Response) => {
-  const db = getDb()
-  const userId = req.user!.sub
-  const games = db.prepare(`
-    SELECT g.id, g.title, g.min_players, g.max_players, g.min_duration, g.max_duration,
-           g.is_card_game, g.is_cooperative, g.plays_in_teams, g.supports_campaign,
-           g.rules_url, g.image_url
-    FROM games g
-    WHERE g.user_id = @userId AND g.status = 'wishlist'
-    ORDER BY g.title ASC
-  `).all({ userId })
-  res.json(games)
-})
-
-router.patch('/:id/status', (req: Request, res: Response) => {
-  const db = getDb()
-  const id = Number(req.params.id)
-  const userId = req.user!.sub
-  const { status } = req.body as { status: string }
-
-  if (status !== 'collection' && status !== 'wishlist') {
-    res.status(400).json({ error: 'status must be "collection" or "wishlist"' })
-    return
-  }
-
-  const game = db.prepare('SELECT id FROM games WHERE id = ? AND user_id = ?').get(id, userId)
-  if (!game) {
-    res.status(404).json({ error: 'Game not found' })
-    return
-  }
-
-  db.prepare('UPDATE games SET status = ? WHERE id = ? AND user_id = ?').run(status, id, userId)
-  res.json({ id, status })
 })
 
 router.get('/', (req: Request, res: Response) => {

@@ -28,25 +28,5 @@ export function useFriendGames() {
     }
   }
 
-  const fetchFriendWishlist = async (userId: number) => {
-    loading.value = true
-    error.value = null
-    try {
-      const res = await fetch(`/api/friends/${userId}/wishlist`, { credentials: 'include' })
-      if (!res.ok) {
-        const data = await res.json()
-        throw new Error(data.error || `HTTP ${res.status}`)
-      }
-      const data = await res.json()
-      friendInfo.value = data.friend
-      games.value = data.games
-    } catch (e) {
-      error.value = e instanceof Error ? e.message : 'Failed to load wishlist'
-      games.value = []
-    } finally {
-      loading.value = false
-    }
-  }
-
-  return { games, friendInfo, loading, error, fetchFriendCollection, fetchFriendWishlist }
+  return { games, friendInfo, loading, error, fetchFriendCollection }
 }

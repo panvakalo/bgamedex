@@ -244,12 +244,6 @@ onMounted(() => {
             >
               Collection
             </RouterLink>
-            <RouterLink
-              :to="`/friends/${friend.userId}/wishlist`"
-              class="flex-1 px-3 py-2 rounded-xl text-xs font-medium text-center bg-surface-lighter hover:bg-surface-lighter/80 text-text-primary transition-colors no-underline"
-            >
-              Wishlist
-            </RouterLink>
             <button
               class="p-2 rounded-lg text-text-muted hover:text-negative hover:bg-negative/10 transition-colors flex-shrink-0"
               title="Remove friend"

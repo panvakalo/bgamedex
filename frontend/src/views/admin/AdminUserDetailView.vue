@@ -167,11 +167,10 @@ const formatDate = formatLongDate
       </div>
 
       <!-- Stats -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-8">
         <AdminSummaryCard label="Games" :value="user.gameCount" />
         <AdminSummaryCard label="Plays" :value="user.playCount" />
         <AdminSummaryCard label="Friends" :value="user.friendCount" />
-        <AdminSummaryCard label="Wishlist" :value="user.wishlistCount" />
       </div>
 
       <!-- Admin toggle -->

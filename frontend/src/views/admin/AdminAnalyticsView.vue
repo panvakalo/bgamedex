@@ -143,12 +143,11 @@ const periods = [
 
     <template v-else>
       <!-- Overview cards -->
-      <div v-if="overview" class="grid grid-cols-2 sm:grid-cols-5 gap-4 mb-10">
+      <div v-if="overview" class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-10">
         <AdminSummaryCard label="Users" :value="overview.totalUsers" />
         <AdminSummaryCard label="Games" :value="overview.totalGames" />
         <AdminSummaryCard label="Plays" :value="overview.totalPlays" />
         <AdminSummaryCard label="Friendships" :value="overview.totalFriendships" />
-        <AdminSummaryCard label="Wishlist" :value="overview.totalWishlistItems" />
       </div>
 
       <!-- Registration growth chart -->

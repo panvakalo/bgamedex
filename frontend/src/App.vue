@@ -56,7 +56,6 @@ const navItems = [
   { to: '/', label: 'Games', iconId: 'dice', exact: true },
   { to: '/stats', label: 'Stats', iconId: 'chart' },
   { to: '/collection-value', label: 'Value', iconId: 'coin' },
-  { to: '/wishlist', label: 'Wishlist', iconId: 'heart' },
   { to: '/friends', label: 'Friends', iconId: 'people' },
 ]
 

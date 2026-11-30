@@ -3,7 +3,7 @@ import { ref, watch } from 'vue'
 import type { BggSearchResult } from '../types/game'
 import { useNotify } from '../composables/useNotify'
 
-const emit = defineEmits<{ (e: 'close'): void; (e: 'added', gameId: number): void; (e: 'wishlisted'): void }>()
+const emit = defineEmits<{ (e: 'close'): void; (e: 'added', gameId: number): void }>()
 const { notify } = useNotify()
 
 const query = ref('')
@@ -106,7 +106,7 @@ function backToSearch() {
   error.value = null
 }
 
-async function addGame(status: 'collection' | 'wishlist') {
+async function addGame() {
   if (!selectedResult.value) return
   adding.value = true
   error.value = null
@@ -115,7 +115,7 @@ async function addGame(status: 'collection' | 'wishlist') {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
-      body: JSON.stringify({ bggId: selectedResult.value.bggId, status }),
+      body: JSON.stringify({ bggId: selectedResult.value.bggId }),
     })
     if (res.status === 409) {
       const data = await res.json()
@@ -124,13 +124,8 @@ async function addGame(status: 'collection' | 'wishlist') {
     }
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
     const game = await res.json()
-    if (status === 'collection') {
-      notify('Game added to collection!')
-      emit('added', game.id)
-    } else {
-      notify('Game added to wishlist!')
-      emit('wishlisted')
-    }
+    notify('Game added to collection!')
+    emit('added', game.id)
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Failed to add game'
   } finally {
@@ -162,7 +157,7 @@ function onBackdropClick(e: MouseEvent) {
         </button>
       </div>
 
-      <!-- Choice step: Collection or Wishlist -->
+      <!-- Confirm step -->
       <div v-if="selectedResult && !adding">
         <div class="px-5 py-4">
           <button
@@ -204,24 +199,15 @@ function onBackdropClick(e: MouseEvent) {
             {{ error }}
           </div>
 
-          <div class="grid grid-cols-2 gap-3">
+          <div>
             <button
               class="flex flex-col items-center gap-2 p-4 rounded-xl border border-surface-lighter bg-surface hover:border-accent/50 hover:bg-accent/5 transition-colors cursor-pointer"
-              @click="addGame('collection')"
+              @click="addGame()"
             >
               <svg class="w-8 h-8 text-accent-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
               </svg>
               <span class="text-sm font-medium text-text-primary">Add to Collection</span>
-            </button>
-            <button
-              class="flex flex-col items-center gap-2 p-4 rounded-xl border border-surface-lighter bg-surface hover:border-amber-500/50 hover:bg-amber-500/5 transition-colors cursor-pointer"
-              @click="addGame('wishlist')"
-            >
-              <svg class="w-8 h-8 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
-              </svg>
-              <span class="text-sm font-medium text-text-primary">Add to Wishlist</span>
             </button>
           </div>
         </div>

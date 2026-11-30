@@ -30,12 +30,6 @@ const cards: Card[] = [
     to: '/stats',
   },
   {
-    title: 'Build your wishlist',
-    description: 'Save games you want to try next',
-    icon: 'star',
-    to: '/wishlist',
-  },
-  {
     title: 'Connect with friends',
     description: 'Find friends and share your collection',
     icon: 'users',

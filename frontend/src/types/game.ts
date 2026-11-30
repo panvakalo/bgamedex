@@ -17,7 +17,6 @@ export interface Game {
   rules_url: string | null
   image_url: string | null
   play_count: number
-  status: 'collection' | 'wishlist'
   tags: Tag[]
 }
 

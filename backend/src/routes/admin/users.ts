@@ -14,14 +14,13 @@ const USER_SELECT = `
     CASE WHEN u.password_hash IS NOT NULL THEN 1 ELSE 0 END as has_password,
     (SELECT COUNT(*) FROM games g WHERE g.user_id = u.id AND g.status = 'collection') as game_count,
     (SELECT COUNT(*) FROM plays p WHERE p.user_id = u.id) as play_count,
-    (SELECT COUNT(*) FROM friendships f WHERE (f.requester_id = u.id OR f.addressee_id = u.id) AND f.status = 'accepted') as friend_count,
-    (SELECT COUNT(*) FROM games g WHERE g.user_id = u.id AND g.status = 'wishlist') as wishlist_count
+    (SELECT COUNT(*) FROM friendships f WHERE (f.requester_id = u.id OR f.addressee_id = u.id) AND f.status = 'accepted') as friend_count
   FROM users u`
 
 interface UserRow {
   id: number; email: string; name: string; picture: string | null; created_at: string
   email_verified: number; is_admin: number; google_id: string | null; has_password: number
-  game_count: number; play_count: number; friend_count: number; wishlist_count: number
+  game_count: number; play_count: number; friend_count: number
 }
 
 function getUserFeatures(db: ReturnType<typeof getDb>, userId: number): string[] {
@@ -42,7 +41,6 @@ function toUserDto(u: UserRow, features: string[] = []) {
     gameCount: u.game_count,
     playCount: u.play_count,
     friendCount: u.friend_count,
-    wishlistCount: u.wishlist_count,
     features,
   }
 }

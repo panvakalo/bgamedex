@@ -260,36 +260,4 @@ router.get('/:userId/collection', (req: Request, res: Response) => {
   res.json({ friend, games })
 })
 
-// View friend's wishlist
-router.get('/:userId/wishlist', (req: Request, res: Response) => {
-  const currentUserId = req.user!.sub
-  const friendUserId = Number(req.params.userId)
-  const db = getDb()
-
-  // Validate friendship
-  const friendship = db.prepare(`
-    SELECT id FROM friendships
-    WHERE ((requester_id = ? AND addressee_id = ?) OR (requester_id = ? AND addressee_id = ?))
-      AND status = 'accepted'
-  `).get(currentUserId, friendUserId, friendUserId, currentUserId) as { id: number } | undefined
-
-  if (!friendship) {
-    res.status(403).json({ error: 'You are not friends with this user' })
-    return
-  }
-
-  const friend = db.prepare('SELECT id, name, picture FROM users WHERE id = ?').get(friendUserId) as { id: number; name: string; picture: string | null }
-
-  const games = db.prepare(`
-    SELECT id, title, min_players, max_players, min_duration, max_duration,
-      is_card_game, is_cooperative, plays_in_teams, supports_campaign,
-      rules_url, image_url, status
-    FROM games
-    WHERE user_id = ? AND status = 'wishlist'
-    ORDER BY title COLLATE NOCASE
-  `).all(friendUserId)
-
-  res.json({ friend, games })
-})
-
 export default router

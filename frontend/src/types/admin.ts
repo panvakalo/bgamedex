@@ -11,7 +11,6 @@ export interface AdminUser {
   gameCount: number
   playCount: number
   friendCount: number
-  wishlistCount: number
   features: string[]
 }
 
@@ -27,7 +26,6 @@ export interface PlatformOverview {
   totalGames: number
   totalPlays: number
   totalFriendships: number
-  totalWishlistItems: number
 }
 
 export interface GrowthDataPoint {

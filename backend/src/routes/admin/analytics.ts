@@ -11,9 +11,8 @@ router.get('/overview', (_req: Request, res: Response) => {
   const totalGames = (db.prepare("SELECT COUNT(*) as c FROM games WHERE status = 'collection'").get() as { c: number }).c
   const totalPlays = (db.prepare('SELECT COUNT(*) as c FROM plays').get() as { c: number }).c
   const totalFriendships = (db.prepare("SELECT COUNT(*) as c FROM friendships WHERE status = 'accepted'").get() as { c: number }).c
-  const totalWishlistItems = (db.prepare("SELECT COUNT(*) as c FROM games WHERE status = 'wishlist'").get() as { c: number }).c
 
-  res.json({ totalUsers, totalGames, totalPlays, totalFriendships, totalWishlistItems })
+  res.json({ totalUsers, totalGames, totalPlays, totalFriendships })
 })
 
 router.get('/growth', (req: Request, res: Response) => {
