@@ -12,3 +12,6 @@ frontend/src/**/*.js
 frontend/src/**/*.vue.js
 coverage/
 test-results/
+
+.DS_Store
+*.tsbuildinfo
