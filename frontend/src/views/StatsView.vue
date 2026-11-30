@@ -117,6 +117,7 @@ onMounted(fetchStats)
               <button
                 class="p-1.5 rounded-lg text-text-muted hover:text-negative hover:bg-negative/10 transition-colors flex-shrink-0"
                 title="Delete play"
+                aria-label="Delete play"
                 @click="handleDeletePlay(play.gameId, play.id)"
               >
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">

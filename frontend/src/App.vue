@@ -74,7 +74,7 @@ function isActive(item: typeof navItems[number]): boolean {
     >
       <!-- Logo -->
       <RouterLink to="/" class="flex items-center justify-center h-16 hover:opacity-80 transition-opacity">
-        <img :src="logoUrl" alt="Bgamedex" class="max-h-10 max-w-12 object-contain" />
+        <img :src="logoUrl" alt="Pick a Game" class="max-h-10 max-w-12 object-contain" />
       </RouterLink>
 
       <!-- Nav items -->
@@ -92,7 +92,7 @@ function isActive(item: typeof navItems[number]): boolean {
           <!-- Pending friend requests badge -->
           <span
             v-if="item.to === '/friends' && pendingCount > 0"
-            class="absolute -top-0.5 -right-0.5 flex items-center justify-center min-w-[16px] h-4 px-1 rounded-full bg-red-500 text-white text-[10px] font-bold leading-none"
+            class="absolute -top-0.5 -right-0.5 flex items-center justify-center min-w-[16px] h-4 px-1 rounded-full bg-red-500 text-white text-xs font-bold leading-none"
           >
             {{ pendingCount > 9 ? '9+' : pendingCount }}
           </span>
@@ -108,6 +108,7 @@ function isActive(item: typeof navItems[number]): boolean {
         <button
           class="flex items-center justify-center w-10 h-10 rounded-xl text-text-muted hover:text-text-primary hover:bg-surface-lighter transition-colors"
           title="Toggle theme"
+          aria-label="Toggle theme"
           @click="toggleTheme"
         >
           <PixelIcon :name="theme === 'dark' ? 'sun' : 'moon'" :size="18" />
@@ -131,6 +132,7 @@ function isActive(item: typeof navItems[number]): boolean {
         <button
           class="group relative flex items-center justify-center w-10 h-10 rounded-xl text-text-muted hover:text-text-primary hover:bg-surface-lighter transition-colors"
           title="Sign out"
+          aria-label="Sign out"
           @click="logout().then(() => $router.push('/login'))"
         >
           <PixelIcon name="logout" :size="18" />
@@ -148,8 +150,8 @@ function isActive(item: typeof navItems[number]): boolean {
     >
       <div class="flex items-center justify-between px-4 py-3">
         <RouterLink to="/" class="flex items-center gap-2">
-          <img :src="logoUrl" alt="Bgamedex" class="h-8" />
-          <span class="text-xl font-bold text-text-primary tracking-tight font-display"><span class="text-accent-light">Bgame</span>dex</span>
+          <img :src="logoUrl" alt="Pick a Game" class="h-8" />
+          <span class="text-xl font-bold text-text-primary tracking-tight font-display"><span class="text-accent-light">Pick</span> a Game</span>
         </RouterLink>
         <RouterLink
           to="/account"
@@ -191,6 +193,7 @@ function isActive(item: typeof navItems[number]): boolean {
       <button
         class="text-amber-600 dark:text-amber-400 hover:text-amber-800 dark:hover:text-amber-200 shrink-0"
         title="Dismiss"
+        aria-label="Dismiss"
         @click="bannerDismissed = true"
       >
         <PixelIcon name="close" :size="14" />
@@ -205,7 +208,7 @@ function isActive(item: typeof navItems[number]): boolean {
     >
       <div class="flex items-center gap-2 min-w-0">
         <PixelIcon name="download" :size="14" class="shrink-0" />
-        <span>Install Bgamedex for a better experience</span>
+        <span>Install Pick a Game for a better experience</span>
       </div>
       <div class="flex items-center gap-2 shrink-0">
         <button
@@ -217,6 +220,7 @@ function isActive(item: typeof navItems[number]): boolean {
         <button
           class="text-text-muted hover:text-text-primary transition-colors"
           title="Dismiss"
+          aria-label="Dismiss"
           @click="dismissInstall"
         >
           <PixelIcon name="close" :size="14" />
@@ -255,12 +259,12 @@ function isActive(item: typeof navItems[number]): boolean {
             <PixelIcon :name="item.iconId" :size="18" />
             <span
               v-if="item.to === '/friends' && pendingCount > 0"
-              class="absolute -top-1.5 -right-2.5 flex items-center justify-center min-w-[14px] h-3.5 px-0.5 rounded-full bg-red-500 text-white text-[9px] font-bold leading-none"
+              class="absolute -top-1.5 -right-2.5 flex items-center justify-center min-w-[14px] h-3.5 px-0.5 rounded-full bg-red-500 text-white text-[10px] font-bold leading-none"
             >
               {{ pendingCount > 9 ? '9+' : pendingCount }}
             </span>
           </span>
-          <span class="text-[10px] font-display leading-none">{{ item.label }}</span>
+          <span class="text-xs font-display leading-none">{{ item.label }}</span>
         </RouterLink>
       </div>
     </nav>

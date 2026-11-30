@@ -29,6 +29,7 @@ const mobileMenuOpen = ref(false)
         <button
           class="group relative flex items-center justify-center w-10 h-10 rounded-xl text-text-muted hover:text-text-primary hover:bg-surface-lighter transition-colors"
           title="Sign out"
+          aria-label="Sign out"
           @click="logout"
         >
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">

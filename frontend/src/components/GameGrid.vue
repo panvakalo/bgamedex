@@ -19,6 +19,7 @@ const emit = defineEmits<{
   (e: 'update:sort', value: SortOption): void
   (e: 'update:sortDir', value: SortDir): void
   (e: 'delete', id: number): void
+  (e: 'clearFilters'): void
 }>()
 
 const sortOptions: { value: SortOption; label: string; defaultDir: SortDir }[] = [
@@ -56,7 +57,14 @@ function formatDuration(min: number | null, max: number | null): string {
 
   <div v-else-if="!loading && games.length === 0" class="text-center py-20">
     <p class="text-text-muted text-lg">No games match your filters</p>
-    <p class="text-text-muted/60 text-sm mt-1">Try adjusting your criteria</p>
+    <p class="text-text-muted text-sm mt-1">Try adjusting your search or filters.</p>
+    <button
+      v-if="!props.readonly"
+      class="mt-4 px-4 py-2 rounded-xl border border-surface-lighter text-sm font-medium text-text-primary hover:border-text-muted transition-colors"
+      @click="emit('clearFilters')"
+    >
+      Clear filters
+    </button>
   </div>
 
   <template v-else>
@@ -70,6 +78,7 @@ function formatDuration(min: number | null, max: number | null): string {
         <div class="flex items-center gap-1">
           <select
             :value="sort"
+            aria-label="Sort games"
             class="h-8 px-2 pr-7 rounded-lg bg-surface-lighter border border-surface-lighter text-text-secondary text-sm focus:outline-none focus:border-accent transition-colors appearance-none cursor-pointer"
             style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E&quot;); background-repeat: no-repeat; background-position: right 0.5rem center;"
             @change="onSortChange(($event.target as HTMLSelectElement).value as SortOption)"
@@ -79,6 +88,7 @@ function formatDuration(min: number | null, max: number | null): string {
           <button
             class="h-8 w-8 flex items-center justify-center rounded-lg border border-surface-lighter text-text-muted hover:text-text-primary hover:border-text-muted transition-colors"
             :title="sortDir === 'asc' ? 'Ascending' : 'Descending'"
+            :aria-label="sortDir === 'asc' ? 'Sort ascending' : 'Sort descending'"
             @click="$emit('update:sortDir', sortDir === 'asc' ? 'desc' : 'asc')"
           >
             <svg class="w-4 h-4 transition-transform" :class="sortDir === 'desc' && 'rotate-180'" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -90,6 +100,8 @@ function formatDuration(min: number | null, max: number | null): string {
         <button
           :class="['p-1.5 rounded-md transition-colors', viewMode === 'tiles' ? 'bg-surface-light text-text-primary shadow-sm' : 'text-text-muted hover:text-text-primary']"
           title="Tile view"
+          aria-label="Tile view"
+          :aria-pressed="viewMode === 'tiles'"
           @click="$emit('update:viewMode', 'tiles')"
         >
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -99,6 +111,8 @@ function formatDuration(min: number | null, max: number | null): string {
         <button
           :class="['p-1.5 rounded-md transition-colors', viewMode === 'list' ? 'bg-surface-light text-text-primary shadow-sm' : 'text-text-muted hover:text-text-primary']"
           title="List view"
+          aria-label="List view"
+          :aria-pressed="viewMode === 'list'"
           @click="$emit('update:viewMode', 'list')"
         >
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -150,20 +164,20 @@ function formatDuration(min: number | null, max: number | null): string {
           </div>
         </div>
         <div class="flex flex-wrap gap-1 flex-shrink-0">
-          <span v-if="game.is_card_game" class="badge-purple px-1.5 py-0.5 rounded-full text-[10px] font-medium">Card</span>
-          <span v-if="game.is_cooperative" class="badge-green px-1.5 py-0.5 rounded-full text-[10px] font-medium">Co-op</span>
-          <span v-if="game.plays_in_teams" class="badge-blue px-1.5 py-0.5 rounded-full text-[10px] font-medium">Teams</span>
-          <span v-if="game.supports_campaign" class="badge-amber px-1.5 py-0.5 rounded-full text-[10px] font-medium">Campaign</span>
+          <span v-if="game.is_card_game" class="badge-purple px-1.5 py-0.5 rounded-full text-xs font-medium">Card</span>
+          <span v-if="game.is_cooperative" class="badge-green px-1.5 py-0.5 rounded-full text-xs font-medium">Co-op</span>
+          <span v-if="game.plays_in_teams" class="badge-blue px-1.5 py-0.5 rounded-full text-xs font-medium">Teams</span>
+          <span v-if="game.supports_campaign" class="badge-amber px-1.5 py-0.5 rounded-full text-xs font-medium">Campaign</span>
           <span
             v-for="tag in game.tags"
             :key="tag.id"
-            class="px-1.5 py-0.5 rounded-full text-[10px] font-medium bg-accent/10 text-accent-light border border-accent/20"
+            class="px-1.5 py-0.5 rounded-full text-xs font-medium bg-accent/10 text-accent-light border border-accent/20"
           >
             {{ tag.name }}
           </span>
         </div>
         <div v-if="game.rules_url" class="flex-shrink-0">
-          <span class="flex items-center gap-0.5 px-1.5 py-0.5 text-[8px] font-semibold uppercase text-white bg-accent border-2 border-white">
+          <span class="flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-white bg-accent border-2 border-white">
             <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456z" />
             </svg>
@@ -172,8 +186,9 @@ function formatDuration(min: number | null, max: number | null): string {
         </div>
         <button
           v-if="!props.readonly"
-          class="p-1 rounded-md text-text-muted opacity-0 group-hover:opacity-100 hover:text-negative hover:bg-negative/10 transition-all flex-shrink-0"
+          class="p-2 -m-1 rounded-md text-text-muted [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 focus-visible:opacity-100 hover:text-negative hover:bg-negative/10 transition-all flex-shrink-0"
           title="Delete game"
+          aria-label="Delete game"
           @click.prevent="$emit('delete', game.id)"
         >
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">

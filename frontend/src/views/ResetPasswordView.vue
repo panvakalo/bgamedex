@@ -69,7 +69,7 @@ async function handleSubmit() {
             </svg>
           </div>
           <h1 class="text-xl font-bold text-text-primary mb-2">Password reset!</h1>
-          <p class="text-text-secondary">Redirecting you to Bgamedex...</p>
+          <p class="text-text-secondary">Redirecting you to Pick a Game...</p>
         </div>
       </template>
 

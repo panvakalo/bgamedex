@@ -1,5 +1,10 @@
 <script setup lang="ts">
-defineEmits<{ (e: 'confirm'): void; (e: 'cancel'): void }>()
+import { ref } from 'vue'
+import { useDialogA11y } from '../composables/useDialogA11y'
+
+const emit = defineEmits<{ (e: 'confirm'): void; (e: 'cancel'): void }>()
+const dialogRef = ref<HTMLElement | null>(null)
+useDialogA11y(dialogRef, () => emit('cancel'))
 
 defineProps<{
   title: string
@@ -10,7 +15,7 @@ defineProps<{
 
 <template>
   <Teleport to="body">
-    <div class="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div ref="dialogRef" class="fixed inset-0 z-50 flex items-center justify-center p-4" role="alertdialog" aria-modal="true" aria-labelledby="destructive-title" aria-describedby="destructive-message">
       <div class="absolute inset-0 bg-black/60 animate-backdrop-in" @click="$emit('cancel')" />
       <div class="relative bg-surface-light rounded-2xl border border-surface-lighter p-6 w-full max-w-sm animate-modal-in" style="box-shadow: var(--shadow-modal)">
         <!-- Warning icon -->
@@ -22,8 +27,8 @@ defineProps<{
           </div>
         </div>
 
-        <h3 class="text-lg font-semibold text-text-primary text-center mb-2">{{ title }}</h3>
-        <p class="text-sm text-text-secondary text-center mb-6">{{ message }}</p>
+        <h3 id="destructive-title" class="text-lg font-semibold text-text-primary text-center mb-2">{{ title }}</h3>
+        <p id="destructive-message" class="text-sm text-text-secondary text-center mb-6">{{ message }}</p>
 
         <div class="flex justify-end gap-3">
           <button

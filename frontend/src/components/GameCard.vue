@@ -38,7 +38,7 @@ function formatPlayers(min: number | null, max: number | null): string {
       <!-- Play count overlay -->
       <div
         v-if="game.play_count > 0"
-        class="absolute bottom-2 left-2.5 flex items-center gap-1 text-white/90 text-[10px] font-medium"
+        class="absolute bottom-2 left-2.5 flex items-center gap-1 text-white/90 text-xs font-medium"
       >
         <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
@@ -49,7 +49,7 @@ function formatPlayers(min: number | null, max: number | null): string {
       <!-- AI Rules badge -->
       <div
         v-if="game.rules_url && hasFeature('rules_access')"
-        class="absolute top-2.5 right-2.5 flex items-center gap-1 px-2 py-1 text-[8px] font-semibold tracking-wide uppercase text-white bg-accent border-2 border-white"
+        class="absolute top-2.5 right-2.5 flex items-center gap-1 px-2 py-1 text-[10px] font-semibold tracking-wide uppercase text-white bg-accent border-2 border-white"
       >
         <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456z" />
@@ -63,8 +63,9 @@ function formatPlayers(min: number | null, max: number | null): string {
       <h3 :class="['font-bold text-text-primary leading-snug tracking-tight line-clamp-2 font-display', featured ? 'text-base sm:text-xl' : 'text-sm sm:text-base']">{{ game.title }}</h3>
       <button
         v-if="!props.readonly"
-        class="p-1 rounded-md text-text-muted opacity-0 group-hover:opacity-100 hover:text-negative hover:bg-negative/10 transition-all flex-shrink-0"
+        class="p-2 -m-1 rounded-md text-text-muted [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 focus-visible:opacity-100 hover:text-negative hover:bg-negative/10 transition-all flex-shrink-0"
         title="Delete game"
+        aria-label="Delete game"
         @click.prevent="emit('delete', game.id)"
       >
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -89,14 +90,14 @@ function formatPlayers(min: number | null, max: number | null): string {
     </div>
 
     <div class="flex flex-wrap gap-1 sm:gap-1.5 mt-auto">
-      <span v-if="game.is_card_game" class="badge-purple badge-interactive px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold">Card</span>
-      <span v-if="game.is_cooperative" class="badge-green badge-interactive px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold">Co-op</span>
-      <span v-if="game.plays_in_teams" class="badge-blue badge-interactive px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold">Teams</span>
-      <span v-if="game.supports_campaign" class="badge-amber badge-interactive px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold">Campaign</span>
+      <span v-if="game.is_card_game" class="badge-purple badge-interactive px-1.5 sm:px-2 py-0.5 rounded-full text-xs font-semibold">Card</span>
+      <span v-if="game.is_cooperative" class="badge-green badge-interactive px-1.5 sm:px-2 py-0.5 rounded-full text-xs font-semibold">Co-op</span>
+      <span v-if="game.plays_in_teams" class="badge-blue badge-interactive px-1.5 sm:px-2 py-0.5 rounded-full text-xs font-semibold">Teams</span>
+      <span v-if="game.supports_campaign" class="badge-amber badge-interactive px-1.5 sm:px-2 py-0.5 rounded-full text-xs font-semibold">Campaign</span>
       <span
         v-for="tag in game.tags"
         :key="tag.id"
-        class="badge-interactive px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold bg-accent/10 text-accent-light border border-accent/20"
+        class="badge-interactive px-1.5 sm:px-2 py-0.5 rounded-full text-xs font-semibold bg-accent/10 text-accent-light border border-accent/20"
       >
         {{ tag.name }}
       </span>

@@ -102,9 +102,9 @@ async function handleSubmit() {
   <main class="flex items-center justify-center min-h-screen relative overflow-hidden">
     <div class="relative w-full max-w-sm mx-4 animate-fade-up">
       <div class="text-center mb-10">
-        <img :src="logoUrl" alt="Bgamedex" class="h-28 mx-auto mb-4 animate-float" />
+        <img :src="logoUrl" alt="Pick a Game" class="h-28 mx-auto mb-4 animate-float" />
         <h1 class="text-4xl font-extrabold text-text-primary mb-1.5 font-display tracking-tight">
-          <span class="text-accent-light">Bgame</span>dex
+          <span class="text-accent-light">Pick</span> a Game
         </h1>
         <p class="text-text-muted text-sm">Your board game collection</p>
       </div>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
+import { useDialogA11y } from '../composables/useDialogA11y'
 import type { BggSearchResult } from '../types/game'
 import { useNotify } from '../composables/useNotify'
 
@@ -17,6 +18,8 @@ const loadingThumbnail = ref(false)
 const identifyingPhoto = ref(false)
 const identifiedName = ref<string | null>(null)
 const photoInputRef = ref<HTMLInputElement | null>(null)
+const dialogRef = ref<HTMLElement | null>(null)
+useDialogA11y(dialogRef, () => emit('close'))
 
 let debounceTimer: ReturnType<typeof setTimeout> | null = null
 
@@ -140,15 +143,20 @@ function onBackdropClick(e: MouseEvent) {
 
 <template>
   <div
+    ref="dialogRef"
     class="fixed inset-0 z-50 flex items-start justify-center bg-black/60 backdrop-blur-sm pt-[10vh] animate-backdrop-in"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="add-game-title"
     @click="onBackdropClick"
   >
     <div class="w-full max-w-lg mx-4 rounded-2xl bg-surface-light border border-surface-lighter overflow-hidden animate-modal-in" style="box-shadow: var(--shadow-modal)">
       <!-- Header -->
       <div class="flex items-center justify-between px-5 py-4 border-b border-surface-lighter">
-        <h2 class="text-lg font-semibold text-text-primary">Add Board Game</h2>
+        <h2 id="add-game-title" class="text-lg font-semibold text-text-primary">Add Board Game</h2>
         <button
           class="p-1 rounded-lg text-text-muted hover:text-text-primary hover:bg-surface-lighter transition-colors"
+          aria-label="Close"
           @click="emit('close')"
         >
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -233,6 +241,7 @@ function onBackdropClick(e: MouseEvent) {
             <button
               class="flex items-center justify-center w-10 h-10 rounded-lg bg-surface border border-surface-lighter text-text-muted hover:text-text-primary hover:border-accent/50 transition-colors"
               title="Identify game from photo"
+              aria-label="Identify game from photo"
               :disabled="identifyingPhoto"
               @click="photoInputRef?.click()"
             >

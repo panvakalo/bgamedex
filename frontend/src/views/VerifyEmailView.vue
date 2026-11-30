@@ -48,7 +48,7 @@ onMounted(async () => {
             </svg>
           </div>
           <h1 class="text-xl font-bold text-text-primary mb-2">Email verified!</h1>
-          <p class="text-text-secondary">Redirecting you to Bgamedex...</p>
+          <p class="text-text-secondary">Redirecting you to Pick a Game...</p>
         </template>
 
         <!-- Error -->
@@ -65,7 +65,7 @@ onMounted(async () => {
               to="/"
               class="px-6 py-2 bg-accent hover:bg-accent-light text-white font-medium border-2 border-accent"
             >
-              Go to Bgamedex
+              Go to Pick a Game
             </RouterLink>
             <RouterLink
               to="/login"
