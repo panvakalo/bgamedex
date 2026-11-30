@@ -1,6 +1,6 @@
-# Bgamedex
+# Pick a Game
 
-A board game collection manager. Track your games, log plays, manage wishlists, and see your collection's value.
+A board game collection manager. Track your games, log plays, and see your collection's value.
 
 ## Tech Stack
 
@@ -86,30 +86,35 @@ The Dockerfile handles the multi-stage build:
 
 ### Fly.io Configuration
 
+- **App:** `pick-a-game` (`fly.toml`). The previous app is `fly.legacy.toml`.
 - **Region:** Amsterdam (`ams`)
-- **Machine:** shared-cpu-1x, 1GB RAM
-- **Volume:** 1GB persistent disk mounted at `/data` (stores `bgamedex.db`)
-- **Auto-stop:** Machine stops when idle, wakes on incoming request (first request after idle takes a few seconds)
+- **Volume:** `pick_a_game_data` mounted at `/data`, holding `pickagame.db` (set via `DB_PATH` in `fly.toml`)
+- **Starter data:** none by default. Set `SEED_DB=1` as a secret/env before the first boot to load `backend/data/games.json` into a new DB.
 
-### Set Secrets
+### First-time Setup
 
 ```bash
-fly secrets set JWT_SECRET="$(openssl rand -hex 32)"
-fly secrets set ALLOWED_ORIGINS="https://bgamedex-red-wildflower-3387.fly.dev"
-fly secrets set GOOGLE_CLIENT_ID="your-google-client-id"
-fly secrets set GOOGLE_CLIENT_SECRET="your-google-client-secret"
-fly secrets set GOOGLE_REDIRECT_URI="https://bgamedex-red-wildflower-3387.fly.dev/api/auth/google/callback"
-fly secrets set FRONTEND_URL="https://bgamedex-red-wildflower-3387.fly.dev"
-fly secrets set OPENAI_API_KEY="your-openai-api-key"
+fly apps create pick-a-game
+fly volumes create pick_a_game_data --region ams --size 1 -a pick-a-game
+fly secrets set -a pick-a-game \
+  JWT_SECRET="$(openssl rand -hex 32)" \
+  ALLOWED_ORIGINS="https://pick-a-game.fly.dev" \
+  FRONTEND_URL="https://pick-a-game.fly.dev" \
+  GOOGLE_CLIENT_ID="..." GOOGLE_CLIENT_SECRET="..." \
+  GOOGLE_REDIRECT_URI="https://pick-a-game.fly.dev/api/auth/google/callback" \
+  GOOGLE_ADMIN_REDIRECT_URI="https://pick-a-game.fly.dev/api/admin/auth/google/callback" \
+  OPENAI_API_KEY="..." RESEND_API_KEY="..." \
+  BBG_BEARER_TOKEN="..." EMAIL_FROM="Pick a Game <you@your-verified-domain>"
+fly deploy
 ```
+
+Add the two redirect URIs above to the Google OAuth client before the first login.
 
 ### Re-seed the Database in Production
 
-If you update `backend/data/games.json` and want to re-seed:
-
 ```bash
-fly ssh console -C "rm /data/bgamedex.db"
-fly deploy
+fly ssh console -C "rm /data/pickagame.db"
+fly secrets set SEED_DB=1 -a pick-a-game
 ```
 
 ### Useful Fly Commands

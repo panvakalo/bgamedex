@@ -35,5 +35,5 @@ RUN useradd -r -u 10001 -g root nodeuser && \
 EXPOSE 8080
 
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
-# Seed DB if it doesn't exist, then start server
-CMD ["sh", "-c", "if [ ! -f /data/bgamedex.db ]; then tsx src/seed.ts; fi && tsx src/index.ts"]
+# Start server. Set SEED_DB=1 to load starter games into a brand-new DB file.
+CMD ["sh", "-c", "if [ \"$SEED_DB\" = \"1\" ] && [ ! -f \"$DB_PATH\" ]; then tsx src/seed.ts; fi && tsx src/index.ts"]

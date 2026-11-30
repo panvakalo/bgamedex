@@ -1,9 +1,10 @@
-# fly.toml app configuration file for Bgamedex (playdex-red-wildflower-3387 on Fly.io)
+# fly.toml app configuration file for Pick a Game (pick-a-game on Fly.io)
+# The previous app lives in fly.legacy.toml.
 #
 # See https://fly.io/docs/reference/configuration/ for information about how to use this file.
 #
 
-app = 'playdex-red-wildflower-3387'
+app = 'pick-a-game'
 primary_region = 'ams'
 
 [build]
@@ -26,8 +27,11 @@ primary_region = 'ams'
     method = 'GET'
     path = '/api/health'
 
+[env]
+  DB_PATH = '/data/pickagame.db'
+
 [mounts]
-  source = 'playdex_data'
+  source = 'pick_a_game_data'
   destination = '/data'
 
 [[vm]]

@@ -4,7 +4,7 @@ import { seedAuth, addGameViaDb, uniqueEmail } from './helpers'
 const PASSWORD = 'testpass123'
 
 test.describe('Navigation & layout', () => {
-  test('header shows Bgamedex logo, Stats link, and user name when authenticated', async ({
+  test('header shows Pick a Game logo, Stats link, and user name when authenticated', async ({
     page,
     request,
   }) => {
@@ -15,7 +15,7 @@ test.describe('Navigation & layout', () => {
     })
 
     // Logo
-    await expect(page.locator('header').getByText('Bgamedex')).toBeVisible()
+    await expect(page.locator('header').getByText('Pick a Game')).toBeVisible()
 
     // Stats link
     await expect(page.locator('header a[href="/stats"]')).toBeVisible()

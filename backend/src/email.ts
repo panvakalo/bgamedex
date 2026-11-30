@@ -20,15 +20,15 @@ export async function sendVerificationEmail(to: string, token: string): Promise<
 
   const frontendUrl = process.env.FRONTEND_URL ?? 'http://localhost:5173'
   const verifyUrl = `${frontendUrl}/auth/verify?token=${token}`
-  const from = process.env.EMAIL_FROM ?? 'Bgamedex <onboarding@resend.dev>'
+  const from = process.env.EMAIL_FROM ?? 'Pick a Game <onboarding@resend.dev>'
 
   await client.emails.send({
     from,
     to,
-    subject: 'Verify your Bgamedex email',
+    subject: 'Verify your Pick a Game email',
     html: `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 480px; margin: 0 auto; padding: 40px 20px;">
-        <h1 style="font-size: 24px; font-weight: 700; color: #111; margin-bottom: 8px;">Welcome to Bgamedex</h1>
+        <h1 style="font-size: 24px; font-weight: 700; color: #111; margin-bottom: 8px;">Welcome to Pick a Game</h1>
         <p style="font-size: 16px; color: #555; line-height: 1.5; margin-bottom: 24px;">
           Click the button below to verify your email address.
         </p>
@@ -52,12 +52,12 @@ export async function sendPasswordResetEmail(to: string, token: string): Promise
 
   const frontendUrl = process.env.FRONTEND_URL ?? 'http://localhost:5173'
   const resetUrl = `${frontendUrl}/auth/reset-password?token=${token}`
-  const from = process.env.EMAIL_FROM ?? 'Bgamedex <onboarding@resend.dev>'
+  const from = process.env.EMAIL_FROM ?? 'Pick a Game <onboarding@resend.dev>'
 
   await client.emails.send({
     from,
     to,
-    subject: 'Reset your Bgamedex password',
+    subject: 'Reset your Pick a Game password',
     html: `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 480px; margin: 0 auto; padding: 40px 20px;">
         <h1 style="font-size: 24px; font-weight: 700; color: #111; margin-bottom: 8px;">Reset your password</h1>

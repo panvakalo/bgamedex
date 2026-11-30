@@ -3,7 +3,7 @@ import type { JsonObject } from 'swagger-ui-express'
 export const swaggerDocument: JsonObject = {
   openapi: '3.0.3',
   info: {
-    title: 'Bgamedex API',
+    title: 'Pick a Game API',
     description: 'API for browsing and filtering a personal board game collection.',
     version: '1.0.0',
   },

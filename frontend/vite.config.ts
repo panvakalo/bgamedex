@@ -11,10 +11,10 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.png', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Bgamedex',
-        short_name: 'Bgamedex',
+        name: 'Pick a Game',
+        short_name: 'Pick a Game',
         description:
-          'Track your board game collection, log plays, manage wishlists, and get AI-powered rules help.',
+          'Track your board game collection, log plays, and get AI-powered rules help.',
         theme_color: '#7c3aed',
         background_color: '#0f172a',
         display: 'standalone',
