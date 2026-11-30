@@ -6,7 +6,6 @@ import { usePlayLog } from '../composables/usePlayLog'
 import { useNotify } from '../composables/useNotify'
 import { useDestructiveDialog } from '../composables/useDestructiveDialog'
 import RulesChat from '../components/RulesChat.vue'
-import YouTubeVideos from '../components/YouTubeVideos.vue'
 import DatePicker from '../components/DatePicker.vue'
 import TagEditor from '../components/TagEditor.vue'
 import { useTags } from '../composables/useTags'
@@ -235,6 +234,7 @@ onMounted(async () => {
               :disabled="deleting"
               class="p-2 rounded-lg text-text-muted hover:text-negative hover:bg-negative/10 transition-colors flex-shrink-0 disabled:opacity-50"
               title="Delete game"
+              aria-label="Delete game"
               @click="deleteGame"
             >
               <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -360,9 +360,6 @@ onMounted(async () => {
         <p class="text-text-secondary leading-relaxed whitespace-pre-line">{{ game.description }}</p>
       </div>
 
-      <!-- How to Play Videos -->
-      <YouTubeVideos :game-id="game.id" />
-
       <!-- Play History -->
       <div v-if="plays.length" class="mb-8">
         <h2 class="text-lg font-semibold text-text-primary mb-3">Play History</h2>
@@ -377,6 +374,7 @@ onMounted(async () => {
             <button
               class="p-1.5 rounded-lg text-text-muted hover:text-negative hover:bg-negative/10 transition-colors"
               title="Delete play"
+              aria-label="Delete play"
               @click="handleDeletePlay(play.id)"
             >
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
